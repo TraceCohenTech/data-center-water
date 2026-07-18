@@ -216,3 +216,97 @@ export const GLOSSARY = [
   { term: "Direct onsite", def: "Water used at the facility itself." },
   { term: "Indirect electricity", def: "Water consumed at power plants that generate electricity used by the facility." },
 ];
+
+// Build-up: how the 228.8B "total footprint" figure is actually assembled.
+export const FOOTPRINT_BUILDUP = [
+  { segment: "Direct onsite", bGal: 17.4, color: "#22d3ee" },
+  { segment: "Indirect · power generation", bGal: 211.3, color: "#fb923c" },
+];
+
+// Freakonomics reframes — derived directly from the Comparison_Ratios sheet's
+// multipliers, just told as a sentence instead of a bar.
+export const FREAKONOMICS: {
+  stat: string;
+  headline: string;
+  detail: string;
+  tone: "cyan" | "orange" | "amber" | "emerald";
+}[] = [
+  {
+    stat: "3.9×",
+    headline: "Leaky faucets waste more water than every data center in America.",
+    detail:
+      "EPA estimates 900B gal/year lost to household plumbing leaks — 3.9× the entire direct-plus-power operational footprint of U.S. data centers (228.8B gal).",
+    tone: "cyan",
+  },
+  {
+    stat: "188×",
+    headline: "One irrigated almond orchard outweighs the whole data-center industry.",
+    detail:
+      "Crop irrigation withdraws 43,070B gal/year nationally — 188× the data-center total footprint, even before accounting for withdrawal-vs-consumption differences.",
+    tone: "emerald",
+  },
+  {
+    stat: "212×",
+    headline: "Keeping the lights on (all of them) costs more water than keeping servers cool.",
+    detail:
+      "Thermoelectric power plants withdraw 48,545B gal/year for cooling — most of it returned to the source, but still 212× the DC total on a withdrawal basis.",
+    tone: "orange",
+  },
+  {
+    stat: "62×",
+    headline: "Your tap water utility moves 62× more water than data centers consume.",
+    detail: "Public water suppliers withdraw 14,235B gal/year to serve households, businesses and some industry.",
+    tone: "cyan",
+  },
+  {
+    stat: "2.4×",
+    headline: "Golf courses still out-consume data centers, recycled water and all.",
+    detail:
+      "549.5B gal/year of applied irrigation on golf courses — 21% from recycled sources — is still 2.4× the DC total footprint.",
+    tone: "amber",
+  },
+  {
+    stat: "12.8×",
+    headline: "Lawns and landscaping beat data centers by an order of magnitude.",
+    detail: "Residential outdoor use — mostly landscape irrigation — runs 2,920B gal/year, 12.8× the DC total footprint.",
+    tone: "emerald",
+  },
+];
+
+// Irrigation intensity — acre-feet applied per acre per year. Normalizing by land
+// area is the angle the raw totals hide: alfalfa alone runs ~2× the national average.
+export const IRRIGATION_INTENSITY = [
+  { label: "National cropland average", acreFeetPerAcre: 2.09, grade: "A", note: "USGS national average, 63.5M irrigated acres." },
+  { label: "Golf course (gross applied)", acreFeetPerAcre: 1.62, grade: "A", note: "1.68M acre-feet over 1.04M irrigated acres; includes 21% recycled." },
+  { label: "Alfalfa (California example)", acreFeetPerAcre: 4.1, grade: "C", note: "DWR planning example — illustrative, not a national average." },
+];
+
+// Not all golf-course water is equal — the quality-of-water axis the totals hide.
+export const GOLF_WATER_SPLIT = [
+  { label: "Potable / well / pond", pct: 79, color: "#38bdf8" },
+  { label: "Recycled", pct: 21, color: "#22d3ee" },
+];
+
+// Confidence-grade distribution across all 30 benchmark rows in the source dataset —
+// a data-quality instrument, same spirit as an uptime/error-rate panel.
+export const CONFIDENCE_DISTRIBUTION = [
+  { grade: "A", count: 21, meaning: "Authoritative direct source", color: "#10b981" },
+  { grade: "B", count: 8, meaning: "Authoritative modeled/derived", color: "#38bdf8" },
+  { grade: "C", count: 1, meaning: "Illustrative assumption", color: "#f59e0b" },
+  { grade: "D", count: 0, meaning: "Advocacy/unclear methodology", color: "#ef4444" },
+];
+
+// Illustrative unit conversions — plain arithmetic on the sourced totals above,
+// not new sourced facts. Uses EPA's commonly-cited ~300 gal/household/day average
+// and the standard Olympic pool volume (660,000 gal) purely as intuition pumps.
+export const UNIT_CONVERSIONS = {
+  disclaimer: "Illustrative arithmetic on the sourced totals above — not new sourced estimates.",
+  householdGalPerYear: 109500,
+  poolGal: 660000,
+  rows: [
+    { label: "Data centers — direct onsite", bGal: 17.4 },
+    { label: "Data centers — direct + power", bGal: 228.8 },
+    { label: "Household leaks (national)", bGal: 900 },
+    { label: "Golf course irrigation", bGal: 549.5 },
+  ],
+};

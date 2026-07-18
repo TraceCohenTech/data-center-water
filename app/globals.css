@@ -3,14 +3,74 @@
 @tailwind utilities;
 
 html, body {
-  background: #0a0e1a;
-  color: #0f172a;
+  background: #05070d;
+  color: #e2e8f0;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
 }
 
+/* Persistent console blueprint grid — the ops-room backdrop for the whole page,
+   not just the hero. Fine 24px grid + a coarser 96px "sector" grid on top. */
 body {
-  background: linear-gradient(180deg, #0a0e1a 0%, #0a0e1a 700px, #f8fafc 700px, #f8fafc 100%);
+  background-color: #05070d;
+  background-image:
+    linear-gradient(rgba(56,189,248,0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,0.055) 1px, transparent 1px),
+    linear-gradient(rgba(56,189,248,0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,0.09) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 96px 96px, 96px 96px;
+  background-position: -1px -1px;
+}
+
+/* Console instrument panel: bordered mono surface with corner brackets */
+.console-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(15,23,42,0.7), rgba(8,12,22,0.85));
+  border: 1px solid rgba(56,189,248,0.18);
+  border-radius: 0.75rem;
+}
+.console-panel::before,
+.console-panel::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(56,189,248,0.55);
+  pointer-events: none;
+}
+.console-panel::before {
+  top: -1px; left: -1px;
+  border-top: 2px solid; border-left: 2px solid;
+  border-top-left-radius: 0.75rem;
+}
+.console-panel::after {
+  bottom: -1px; right: -1px;
+  border-bottom: 2px solid; border-right: 2px solid;
+  border-bottom-right-radius: 0.75rem;
+}
+
+/* Rack status dot — small pulsing LED used in module headers */
+.rack-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor, 0 0 2px currentColor;
+}
+
+/* Animated flow line for the cooling-loop diagram: dashed stroke that "runs" */
+@keyframes flow-run {
+  to { stroke-dashoffset: -40; }
+}
+.flow-line {
+  stroke-dasharray: 6 6;
+  animation: flow-run 1.4s linear infinite;
+}
+
+/* Readout mono font helper */
+.mono-readout {
+  font-family: var(--font-mono, "Geist Mono", "SF Mono", Menlo, monospace);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 640px) {
@@ -127,7 +187,7 @@ h3, .heading-md { letter-spacing: -0.02em; }
 /* Geist easing for interactive hover/active states (slight overshoot, feels alive) */
 :root {
   --geist-ease: cubic-bezier(0.175, 0.885, 0.32, 1.1);
-  --focus-gap: #0a0e1a;
+  --focus-gap: #05070d;
 }
 button, a, select, [role="button"] {
   transition: transform 150ms var(--geist-ease), box-shadow 150ms var(--geist-ease), background 150ms var(--geist-ease);
@@ -176,7 +236,8 @@ button, a, select, [role="button"] {
   .pulse-dot,
   .gradient-border::before,
   .spin-slow,
-  .marquee-track {
+  .marquee-track,
+  .flow-line {
     animation: none !important;
   }
   .reveal,
