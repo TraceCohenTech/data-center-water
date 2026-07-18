@@ -3,22 +3,6 @@
 
 export type MetricType = "Consumption" | "Withdrawal" | "Applied irrigation";
 
-export const DC_HEADLINE = {
-  direct2023BGal: 17.4,
-  totalFootprint2023BGal: 228.8,
-  indirect2023BGal: 211.3,
-  direct2014BGal: 5.6,
-  hyperscale2028LowBGal: 15.9,
-  hyperscale2028HighBGal: 32.8,
-};
-
-export const DC_SCENARIOS = [
-  { year: "2014", label: "Direct onsite", bGal: 5.6, boundary: "Direct onsite", status: "Historical" },
-  { year: "2023", label: "Direct onsite", bGal: 17.4, boundary: "Direct onsite", status: "Current" },
-  { year: "2023", label: "+ Power generation", bGal: 228.8, boundary: "Direct + power", status: "Calculated total" },
-  { year: "2028 (low)", label: "Hyperscale direct", bGal: 15.9, boundary: "Hyperscale onsite only", status: "Projection" },
-  { year: "2028 (high)", label: "Hyperscale direct", bGal: 32.8, boundary: "Hyperscale onsite only", status: "Projection" },
-];
 
 // Master national comparison benchmarks — Annual Billion Gallons, tagged by Metric Type
 // so the chart never flattens withdrawal/consumption/applied-irrigation into one series.

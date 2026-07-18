@@ -2,17 +2,13 @@
 import { useMemo, useState } from "react";
 import {
   Droplets,
-  Zap,
   TrendingUp,
-  Sprout,
   ExternalLink,
   Scale,
   Flag,
   BookOpen,
   ShieldCheck,
   Server,
-  Waves,
-  Gauge,
   Database,
   AlertTriangle,
 } from "lucide-react";
@@ -36,8 +32,6 @@ import {
   COMPARISON_BENCHMARKS,
   CONFIDENCE_DISTRIBUTION,
   CONFIDENCE_GRADES,
-  DC_HEADLINE,
-  DC_SCENARIOS,
   FOOTPRINT_BUILDUP,
   FREAKONOMICS,
   GLOSSARY,
@@ -237,6 +231,10 @@ export default function Page() {
                   Adding the water consumed generating the electricity data centers draw brings the operational
                   footprint to <strong className="text-white">228.8B gal</strong>, which still excludes hardware
                   manufacturing and construction.
+                </p>
+                <p className="mt-2 text-[11px] text-slate-500 italic">
+                  17.4 and 211.3 are each independently rounded to one decimal; the unrounded figures
+                  (17.44 + 211.34) sum to 228.8.
                 </p>
               </ConsolePanel>
             </div>
