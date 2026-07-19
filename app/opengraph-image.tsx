@@ -13,10 +13,7 @@ export default async function OG() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#05070d",
-          backgroundImage:
-            "linear-gradient(rgba(56,189,248,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.07) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
+          background: "linear-gradient(135deg, #05070d 0%, #0b1220 55%, #0e1a2a 100%)",
           padding: "64px 80px",
           display: "flex",
           flexDirection: "column",
