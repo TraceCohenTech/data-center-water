@@ -736,6 +736,10 @@ export default function Page() {
             <a href="mailto:t@nyvp.com" className="text-cyan-300 hover:underline font-semibold">
               t@nyvp.com
             </a>
+            {" · "}
+            <a href="https://valueaddvc.com" target="_blank" rel="noopener" className="text-cyan-300 hover:underline font-semibold">
+              More dashboards at ValueAddVC.com
+            </a>
           </p>
         </div>
       </footer>
